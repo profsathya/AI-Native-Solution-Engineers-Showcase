@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Native Solution Engineers &mdash; CSUMB CTI Showcase</title>
+  <meta name="description" content="Portfolios from CSUMB Computing Talent Initiative students learning to direct AI, not be replaced by it.">
+  <style>
+    /* ============================================================
+       Reset + base
+       ============================================================ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* CST395 teal/green identity */
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      --teal-50:  #f0fdfa;
+
+      --green-500: #22c55e;
+      --green-700: #166534;
+      --green-50:  #f0fdf4;
+
+      /* Capability accents (from cst395/capabilities.html) */
+      --sdl: #3b82f6;  --sdl-bg: #eff6ff;  --sdl-text: #1e40af;
+      --is:  #22c55e;  --is-bg:  #f0fdf4;  --is-text:  #166534;
+      --ab:  #f97316;  --ab-bg:  #fff7ed;  --ab-text:  #9a3412;
+
+      /* Neutrals */
+      --gray-50:  #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-900: #111827;
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--gray-900);
+      background: var(--gray-50);
+    }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 24px; }
+
+    a { color: var(--teal-700); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ============================================================
+       1. Hero
+       ============================================================ */
+    .hero {
+      background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+      color: white;
+      padding: 56px 40px;
+      border-radius: 16px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .hero__eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero__title {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .hero__subtitle {
+      font-size: clamp(17px, 2.2vw, 20px);
+      color: rgba(255,255,255,0.92);
+      margin-bottom: 18px;
+      max-width: 680px;
+    }
+    .hero__positioning {
+      font-size: 15px;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 22px;
+      max-width: 680px;
+    }
+    .hero__tag {
+      display: inline-block;
+      font-size: 13px;
+      color: rgba(255,255,255,0.72);
+      letter-spacing: 0.02em;
+    }
+
+    /* ============================================================
+       Section scaffolding
+       ============================================================ */
+    section { margin-bottom: 36px; }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-700);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+    .section-lead {
+      font-size: 16px;
+      color: var(--gray-700);
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prose p { margin-bottom: 14px; color: var(--gray-700); }
+    .prose p:last-child { margin-bottom: 0; }
+
+    /* ============================================================
+       2. Context block
+       ============================================================ */
+    .context-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-left: 4px solid var(--teal-500);
+      border-radius: 12px;
+      padding: 28px 30px;
+    }
+
+    /* ============================================================
+       3. Capabilities
+       ============================================================ */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 800px) {
+      .cap-grid { grid-template-columns: 1fr; }
+    }
+    .cap {
+      padding: 20px 22px;
+      border-radius: 10px;
+      border-left: 4px solid;
+    }
+    .cap--sdl { background: var(--sdl-bg); border-left-color: var(--sdl); }
+    .cap--is  { background: var(--is-bg);  border-left-color: var(--is);  }
+    .cap--ab  { background: var(--ab-bg);  border-left-color: var(--ab);  }
+
+    .cap__badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: white;
+      margin-bottom: 10px;
+    }
+    .cap--sdl .cap__badge { background: var(--sdl); }
+    .cap--is  .cap__badge { background: var(--is);  }
+    .cap--ab  .cap__badge { background: var(--ab);  }
+
+    .cap__name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 6px;
+    }
+    .cap__body {
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .cap-closing {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 18px 22px;
+      font-size: 15px;
+      color: var(--gray-700);
+      margin-bottom: 14px;
+    }
+
+    .cap-link {
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+
+    /* ============================================================
+       4. Portfolio index
+       ============================================================ */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 700px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
+    .portfolio-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 20px 22px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .portfolio-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--teal-500);
+    }
+    .portfolio-card__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .portfolio-card__name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin: 0;
+    }
+    .portfolio-card__lane {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: var(--teal-50);
+      color: var(--teal-700);
+    }
+    .portfolio-card__summary {
+      font-size: 14px;
+      color: var(--gray-600);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .portfolio-card__link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--teal-700);
+    }
+    .portfolio-card__link::after { content: ' \2192'; }
+
+    .portfolio-meta {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-top: 6px;
+    }
+
+    /* ============================================================
+       5. Reviewers
+       ============================================================ */
+    .reviewer-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-left: 4px solid var(--teal-500);
+      border-radius: 12px;
+      padding: 24px 26px;
+    }
+    .reviewer-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--teal-700);
+      margin-top: 16px;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .reviewer-card ul {
+      margin: 6px 0 0 0;
+      padding-left: 22px;
+      color: var(--gray-700);
+    }
+    .reviewer-card li { margin-bottom: 6px; }
+
+    /* ============================================================
+       6. For Students
+       ============================================================ */
+    .student-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 22px 26px;
+    }
+    .button {
+      display: inline-block;
+      background: var(--teal-600);
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+    .button:hover { background: var(--teal-700); text-decoration: none; }
+
+    /* ============================================================
+       7. About
+       ============================================================ */
+    .about-card { background: white; border: 1px solid var(--gray-200); border-radius: 12px; padding: 22px 26px; }
+    .about-card p { margin-bottom: 10px; color: var(--gray-700); }
+    .about-card p:last-child { margin-bottom: 0; }
+
+    /* ============================================================
+       Footer
+       ============================================================ */
+    .site-footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--gray-200);
+      text-align: center;
+    }
+    .site-footer p {
+      font-size: 12px;
+      color: var(--gray-400);
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ==========================================================
+         1. HERO
+         ========================================================== -->
+    <header class="hero">
+      <span class="hero__eyebrow">CSUMB CTI Showcase</span>
+      <h1 class="hero__title">AI-Native Solution Engineers</h1>
+      <p class="hero__subtitle">Portfolios from CSUMB students learning to direct AI, not be replaced by it.</p>
+      <!-- TODO: Sathya to review/revise voice -->
+      <p class="hero__positioning">Real student work, evaluated against real-world stakes &mdash; problems framed in unfamiliar domains, decisions defended in front of industry reviewers, judgment made visible at every step.</p>
+      <span class="hero__tag">A CSUMB Computing Talent Initiative (CTI) showcase.</span>
+    </header>
+
+    <!-- ==========================================================
+         2. CONTEXT
+         ========================================================== -->
+    <section>
+      <p class="section-eyebrow">What is AI-Native Solution Engineering?</p>
+      <h2 class="section-title">Why these portfolios &mdash; and why now</h2>
+
+      <div class="context-card prose">
+        <!-- TODO: Sathya to review/revise voice -->
+        <p>The job market for new engineers has changed. The era of cheap money and headcount-as-status is over, and the labor market is no longer rewarding routine code production &mdash; that's now table stakes for any developer with a working AI subscription. What's being rewarded is judgment: the ability to take an unfamiliar problem in an unfamiliar domain, figure out what's actually worth building, direct AI as one tool among many, and stand behind the decision when someone asks why.</p>
+
+        <!-- TODO: Sathya to review/revise voice -->
+        <p>The CTI program at CSUMB trains students toward two destinations. The first is <strong>Superagency</strong> &mdash; attempting problems beyond what the student could have reached before, expanding their time horizon and scale of impact. The second is the <strong>Human Value Proposition</strong> &mdash; identifying where human judgment, taste, and direction are essential, providing that value, and articulating clearly why the work would have been worse if it had simply been handed to AI. Both destinations are reached through three observable capabilities &mdash; Self-Directed Learning, Integrative Solving, and Adaptive Building &mdash; and these portfolios are the evidence.</p>
+
+        <!-- TODO: Sathya to review/revise voice -->
+        <p>The hiring signal has shifted with the work. Roughly 70% of employers now make portfolio review part of how they evaluate engineering candidates, and a growing majority &mdash; around 84% in recent surveys &mdash; expect to see a live, deployed artifact, not a list of frameworks on a r&eacute;sum&eacute;. These portfolios respond to that shift directly.</p>
+
+        <!-- TODO: Sathya to review/revise voice -->
+        <p>What you're about to see is real student work, with real reflection, evaluated against real-world stakes.</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         3. THREE CAPABILITIES
+         ========================================================== -->
+    <section>
+      <p class="section-eyebrow">The Three Capabilities</p>
+      <h2 class="section-title">What these portfolios evidence</h2>
+      <p class="section-lead">Every portfolio in this showcase makes a concrete claim against three observable capabilities &mdash; with evidence in the work itself.</p>
+
+      <div class="cap-grid">
+        <div class="cap cap--sdl">
+          <span class="cap__badge">SDL</span>
+          <h3 class="cap__name">Self-Directed Learner</h3>
+          <p class="cap__body">Recognizing one's own learning gaps, closing them with evidence, and adjusting based on results &mdash; using AI as learning infrastructure, not an answer machine.</p>
+        </div>
+        <div class="cap cap--is">
+          <span class="cap__badge">IS</span>
+          <h3 class="cap__name">Integrative Solver</h3>
+          <p class="cap__body">Connecting across domains and stakeholders, synthesizing technical and human considerations, finding the real problem rather than the requested one.</p>
+        </div>
+        <div class="cap cap--ab">
+          <span class="cap__badge">AB</span>
+          <h3 class="cap__name">Adaptive Builder</h3>
+          <p class="cap__body">Iterating, pivoting with evidence, and maintaining forward motion through uncertainty &mdash; shipping working things, not plans.</p>
+        </div>
+      </div>
+
+      <!-- TODO: Sathya to review/revise voice -->
+      <div class="cap-closing">
+        These three capabilities, working together, produce the destinations: <strong>Superagency</strong> and <strong>Human Value</strong>. Every portfolio in this showcase makes a concrete claim against the capabilities &mdash; with evidence &mdash; and tells the story of the destinations through the work itself.
+      </div>
+
+      <p class="cap-link">Read more about the capabilities and the framework on the <a href="https://profsathya.github.io/Common-Curriculum/cst395/capabilities.html">CST395 capabilities page</a>.</p>
+    </section>
+
+    <!-- ==========================================================
+         4. PORTFOLIO INDEX
+         ========================================================== -->
+    <section>
+      <p class="section-eyebrow">Portfolio Index</p>
+      <h2 class="section-title">Student portfolios</h2>
+
+      <div class="portfolio-grid">
+        <!-- TODO: Replace with real student portfolios -->
+        <a class="portfolio-card" href="#">
+          <div class="portfolio-card__head">
+            <h3 class="portfolio-card__name">Student Name</h3>
+            <span class="portfolio-card__lane">Data</span>
+          </div>
+          <p class="portfolio-card__summary">One-sentence summary of the real-world problem the student worked on and who it served.</p>
+          <span class="portfolio-card__link">View portfolio</span>
+        </a>
+
+        <!-- TODO: Replace with real student portfolios -->
+        <a class="portfolio-card" href="#">
+          <div class="portfolio-card__head">
+            <h3 class="portfolio-card__name">Student Name</h3>
+            <span class="portfolio-card__lane">Cybersecurity</span>
+          </div>
+          <p class="portfolio-card__summary">One-sentence summary of the real-world problem the student worked on and who it served.</p>
+          <span class="portfolio-card__link">View portfolio</span>
+        </a>
+      </div>
+
+      <p class="portfolio-meta">Portfolios are added as students complete them. Last updated: <span id="last-updated">&mdash;</span></p>
+    </section>
+
+    <!-- ==========================================================
+         5. FOR REVIEWERS
+         ========================================================== -->
+    <section>
+      <p class="section-eyebrow">For Reviewers</p>
+      <h2 class="section-title">Industry reviewers &mdash; what helps most</h2>
+
+      <div class="reviewer-card">
+        <!-- TODO: Sathya to review/revise voice -->
+        <p>If you're a hiring manager or senior engineer, the most useful thing you can do is spend 15 minutes on one to three portfolios and leave specific, actionable feedback. The fastest channel is to open a GitHub Issue directly on the student's portfolio repo &mdash; it goes straight to the student and stays attached to the work.</p>
+
+        <h3>What's most useful to comment on</h3>
+        <ul>
+          <li><strong>Architectural decisions</strong> &mdash; where would you have made a different trade-off, and why?</li>
+          <li><strong>Real-world friction</strong> &mdash; what would break first under production load, regulatory scrutiny, or a hostile user?</li>
+          <li><strong>Judgment evidence</strong> &mdash; where did the student show taste, and where does the work read as AI-generated without sufficient human direction?</li>
+        </ul>
+
+        <!-- TODO: Sathya to review/revise voice -->
+        <p style="margin-top: 16px;">If you'd like a structured pairing with one or more students, or you want to be added to the reviewer list, email <a href="mailto:snarayanan@csumb.edu">snarayanan@csumb.edu</a>.</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         6. FOR STUDENTS
+         ========================================================== -->
+    <section>
+      <p class="section-eyebrow">For Students</p>
+      <h2 class="section-title">Build your portfolio with the template</h2>
+
+      <div class="student-card">
+        <!-- TODO: Sathya to review/revise voice -->
+        <p>Start from the official portfolio template &mdash; it's structured around the three capabilities, includes reviewer-friendly sections, and is designed to host on GitHub Pages with no extra setup. Submission to this showcase is opt-in via pull request once your portfolio is live.</p>
+
+        <a class="button" href="https://github.com/profsathya/AI-Native-Solution-Engineer-Portfolio-Template">Use the portfolio template</a>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         7. ABOUT
+         ========================================================== -->
+    <section>
+      <p class="section-eyebrow">About</p>
+      <h2 class="section-title">CSUMB Computing Talent Initiative</h2>
+
+      <div class="about-card">
+        <!-- TODO: Sathya to review/revise voice -->
+        <p>The Computing Talent Initiative (CTI) at California State University, Monterey Bay prepares undergraduates from a Hispanic-Serving Institution for the AI-augmented engineering economy &mdash; with an emphasis on judgment, integrative work, and shipping real things to real stakeholders.</p>
+        <p><strong>Dr. Sathya Narayanan</strong> &mdash; Faculty, CSUMB &middot; <a href="mailto:snarayanan@csumb.edu">snarayanan@csumb.edu</a> &middot; <a href="https://csumb.edu">CSUMB</a></p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         FOOTER
+         ========================================================== -->
+    <footer class="site-footer">
+      <p>Last updated: <span id="footer-updated">&mdash;</span></p>
+      <p>Student portfolios linked from this showcase are owned by their respective authors. Showcase content &copy; CSUMB CTI 2026.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Auto-stamp the last-updated date in two places.
+    (function() {
+      var d = new Date();
+      var stamp = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      var a = document.getElementById('last-updated');
+      var b = document.getElementById('footer-updated');
+      if (a) a.textContent = stamp;
+      if (b) b.textContent = stamp;
+    })();
+  </script>
+</body>
+</html>
