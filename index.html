@@ -384,7 +384,7 @@
         <p>The CTI program at CSUMB trains students toward two destinations. The first is <strong>Superagency</strong> &mdash; attempting problems beyond what the student could have reached before, expanding their time horizon and scale of impact. The second is the <strong>Human Value Proposition</strong> &mdash; identifying where human judgment, taste, and direction are essential, providing that value, and articulating clearly why the work would have been worse if it had simply been handed to AI. Both destinations are reached through three observable capabilities &mdash; Self-Directed Learning, Integrative Solving, and Adaptive Building &mdash; and these portfolios are the evidence.</p>
 
         <!-- TODO: Sathya to review/revise voice -->
-        <p>The hiring signal has shifted with the work. Roughly 70% of employers now make portfolio review part of how they evaluate engineering candidates, and a growing majority &mdash; around 84% in recent surveys &mdash; expect to see a live, deployed artifact, not a list of frameworks on a r&eacute;sum&eacute;. These portfolios respond to that shift directly.</p>
+        <p>Hiring managers increasingly ask for working artifacts and live decisions, not framework checklists &mdash; these portfolios respond to that shift directly.</p>
 
         <!-- TODO: Sathya to review/revise voice -->
         <p>What you're about to see is real student work, with real reflection, evaluated against real-world stakes.</p>
@@ -426,35 +426,30 @@
     </section>
 
     <!-- ==========================================================
+         3b. HOW WE VERIFY
+         ========================================================== -->
+    <section>
+      <p class="section-eyebrow">How we verify</p>
+      <h2 class="section-title">How we verify the work</h2>
+      <p class="section-lead">Portfolios show signals of capability. Verification is how we keep those signals from being gamed &mdash; a separate question, equally important to a hiring decision.</p>
+
+      <div class="card prose">
+        <p>Each portfolio in this showcase is anchored by two verification artifacts: an oral defense at the end of Sprint 4, in which the student answers targeted questions on every architectural decision and stakeholder reframe in their portfolio; and a running log of decisions and pivots across the project, analyzed by AI to flag where the student's reasoning was strong, thin, or shifted.</p>
+
+        <p>Both artifacts are gameable in different ways &mdash; soft-balled defense questions, AI-generated process logs backdated to look real. CSUMB CTI is actively co-designing the verification approach with industry partners. We are seeking input on what would make this credible enough to support a hiring decision. If you have a view, the reviewer section below is open.</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
          4. PORTFOLIO INDEX
          ========================================================== -->
     <section>
       <p class="section-eyebrow">Portfolio Index</p>
       <h2 class="section-title">Student portfolios</h2>
 
-      <div class="portfolio-grid">
-        <!-- TODO: Replace with real student portfolios -->
-        <a class="portfolio-card" href="#">
-          <div class="portfolio-card__head">
-            <h3 class="portfolio-card__name">Student Name</h3>
-            <span class="portfolio-card__lane">Data</span>
-          </div>
-          <p class="portfolio-card__summary">One-sentence summary of the real-world problem the student worked on and who it served.</p>
-          <span class="portfolio-card__link">View portfolio</span>
-        </a>
-
-        <!-- TODO: Replace with real student portfolios -->
-        <a class="portfolio-card" href="#">
-          <div class="portfolio-card__head">
-            <h3 class="portfolio-card__name">Student Name</h3>
-            <span class="portfolio-card__lane">Cybersecurity</span>
-          </div>
-          <p class="portfolio-card__summary">One-sentence summary of the real-world problem the student worked on and who it served.</p>
-          <span class="portfolio-card__link">View portfolio</span>
-        </a>
+      <div class="card prose">
+        <p>The first portfolios go live at the close of Sprint 4 (May 2026). Each card links to a student-owned GitHub Pages portfolio that has been verified through oral defense and AI-analyzed process artifacts. We are publishing the verification approach openly so industry reviewers can pressure-test it.</p>
       </div>
-
-      <p class="portfolio-meta">Portfolios are added as students complete them. Last updated: <span id="last-updated">&mdash;</span></p>
     </section>
 
     <!-- ==========================================================
@@ -473,6 +468,7 @@
           <li><strong>Architectural decisions</strong> &mdash; where would you have made a different trade-off, and why?</li>
           <li><strong>Real-world friction</strong> &mdash; what would break first under production load, regulatory scrutiny, or a hostile user?</li>
           <li><strong>Judgment evidence</strong> &mdash; where did the student show taste, and where does the work read as AI-generated without sufficient human direction?</li>
+          <li><strong>Where does it read as the student's own thinking?</strong> &mdash; where in the portfolio does the work sound authentically the student's own, and where does it read as AI-generated without sufficient human direction?</li>
         </ul>
 
         <!-- TODO: Sathya to review/revise voice -->
@@ -520,13 +516,10 @@
   </div>
 
   <script>
-    // Auto-stamp the last-updated date in two places.
     (function() {
       var d = new Date();
       var stamp = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-      var a = document.getElementById('last-updated');
       var b = document.getElementById('footer-updated');
-      if (a) a.textContent = stamp;
       if (b) b.textContent = stamp;
     })();
   </script>
